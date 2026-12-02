@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prédiction de temps selon la VMA</title>
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--text:#1d1d1b;--muted:#6b6b66;--accent:#d4452a;--line:#e3e3de}
+@media (prefers-color-scheme:dark){:root{--bg:#161615;--card:#222220;--text:#f0f0ec;--muted:#9a9a93;--accent:#ff7a5c;--line:#34342f;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;padding:20px 14px}
+main{max-width:640px;margin:0 auto}
+h1{font-size:1.3rem;margin:0 0 4px}
+p.sub{color:var(--muted);margin:0 0 18px;font-size:.9rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+label{font-size:.85rem;color:var(--muted)}
+.vma{display:flex;align-items:center;gap:12px;margin-top:6px}
+input[type=number]{width:90px;font-size:1.4rem;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text)}
+input[type=range]{flex:1;accent-color:var(--accent)}
+.row{border-top:1px solid var(--line);padding:12px 0 0;margin-top:12px}
+.row:first-child{border-top:0;padding-top:0;margin-top:0}
+.head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px}
+.dist{font-weight:700;font-size:1.05rem}
+.time{font-size:1.25rem;font-weight:700;color:var(--accent)}
+.meta{color:var(--muted);font-size:.82rem;margin-top:3px}
+.avg{display:grid;grid-template-columns:1fr 5.5rem 5.5rem;gap:5px 8px;margin-top:10px;padding:10px 12px;background:var(--bg);border:1px solid var(--line);border-radius:10px;font-size:.85rem}
+.avg span{text-align:right;font-variant-numeric:tabular-nums}
+.avg span:nth-child(3n+1){text-align:left;color:var(--muted)}
+.avg .h{font-size:.78rem;color:var(--muted);font-weight:600;border-bottom:1px solid var(--line);padding-bottom:4px}
+.avg b{font-weight:600}
+.pct{display:flex;gap:6px;align-items:center;margin-top:10px;font-size:.82rem;color:var(--muted)}
+.pct input{width:56px;font-size:.9rem;padding:3px 5px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--text)}
+.note{font-size:.78rem;color:var(--muted);line-height:1.45}
+details{font-size:.88rem;margin-top:12px}
+summary{cursor:pointer;color:var(--accent);font-weight:600}
+.tests{display:grid;gap:8px;margin-top:10px}
+.tests div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tests input{width:90px;font-size:.95rem;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--text)}
+.tests small{color:var(--muted)}
+.disc{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:12px 14px;font-size:.82rem;color:var(--muted);line-height:1.45;margin-bottom:10px}
+</style>
+</head>
+<body>
+<main>
+<h1>Prédiction de temps selon la VMA</h1>
+<p class="sub">Fourchette = % haut (rapide) → % bas (prudent) de la VMA.</p>
+
+<div class="card">
+  <label for="vma">Ta VMA (km/h)</label>
+  <div class="vma">
+    <input type="number" id="vma" min="10" max="25" step="0.1" value="17">
+    <input type="range" id="rng" min="10" max="25" step="0.1" value="17" aria-label="VMA">
+  </div>
+  <details><summary>Je ne connais pas ma VMA : comment la calculer ?</summary>
+    <p class="note">Après un bon échauffement, cours le plus loin possible sur piste (distance en mètres). La VMA se met à jour toute seule.</p>
+    <div class="tests">
+      <div><b>Test 4 min</b><input type="number" class="t" data-k="15" min="0" placeholder="mètres"><small>VMA = distance (km) × 15</small></div>
+      <div><b>Test 6 min</b><input type="number" class="t" data-k="10" min="0" placeholder="mètres"><small>VMA = distance (km) × 10</small></div>
+      <div><b>Cooper 12 min</b><input type="number" class="t" data-k="5" min="0" placeholder="mètres"><small>VMA ≈ distance (km) × 5 (plus prudent)</small></div>
+    </div>
+    <p class="note">Autre option : le test navette (Léger), la VMA est la vitesse du dernier palier atteint.</p>
+  </details>
+</div>
+
+<div class="card" id="res"></div>
+
+<div class="disc"><b>À savoir :</b> cette page est purement indicative. Temps = distance ÷ (VMA × %). Le résultat réel dépend de chacun : niveau d’entraînement, nombre de séances par semaine, préparation spécifique à la distance (surtout semi et marathon), objectif loisir ou compétition, et endurance propre au coureur (certains tiennent un % de VMA plus haut ou plus bas longtemps). Dénivelé, météo et forme du jour ne sont pas pris en compte.</div>
+<p class="note"><b>Sources des moyennes.</b> Mondiale : RunRepeat (millions de résultats de courses, relayés par Brooks, Finishers, Livestrong). Française : grande enquête running 2025 (marathons.com), chronos déclarés par des coureurs, donc probablement plus rapides que la moyenne réelle des participants. Valeurs arrondies, sources et années différentes : de simples repères.</p>
+</main>
+
+<script>
+// % de VMA (hi = rapide, lo = prudent) et moyennes en secondes : [homme, femme]
+// w = moyenne mondiale (RunRepeat), fr = moyenne française (enquête running 2025)
+var D=[
+ {n:"5 km",d:5,hi:94,lo:88,w:[1888,2248],fr:[1484,1897]},
+ {n:"10 km",d:10,hi:90,lo:86,w:[3435,4014],fr:[3041,3706]},
+ {n:"Semi",d:21.0975,hi:85,lo:78,w:[6926,7917],fr:[6595,7838]},
+ {n:"Marathon",d:42.195,hi:80,lo:74,w:[15663,17325],fr:[13877,16144]}
+];
+var vma=document.getElementById('vma'),rng=document.getElementById('rng'),res=document.getElementById('res');
+function p2(x){return String(x).padStart(2,'0')}
+function fmtS(s){var h=Math.floor(s/3600),m=Math.floor(s%3600/60),ss=Math.round(s%60);
+  if(ss===60){ss=0;m++}
+  return h>0?h+'h'+p2(m)+'’'+p2(ss):m+'’'+p2(ss)+'”'}
+function fmtT(h){return fmtS(h*3600)}
+function fmtA(kmh){var s=Math.round(3600/kmh);return Math.floor(s/60)+'’'+p2(s%60)+'/km'}
+function render(){
+  var v=parseFloat(vma.value)||0;
+  res.innerHTML=D.map(function(x,i){
+    var vh=v*x.hi/100,vl=v*x.lo/100;
+    return '<div class="row"><div class="head"><span class="dist">'+x.n+'</span>'+
+      '<span class="time">'+fmtT(x.d/vh)+' – '+fmtT(x.d/vl)+'</span></div>'+
+      '<div class="pct"><span>% VMA :</span><input type="number" data-i="'+i+'" data-k="hi" value="'+x.hi+'" min="50" max="100"> à <input type="number" data-i="'+i+'" data-k="lo" value="'+x.lo+'" min="50" max="100"></div>'+
+      '<div class="meta">Allure '+fmtA(vh)+' → '+fmtA(vl)+' · '+vh.toFixed(1)+' → '+vl.toFixed(1)+' km/h</div>'+
+      '<div class="avg"><span class="h">Moyennes</span><span class="h">Hommes</span><span class="h">Femmes</span>'+
+      '<span>Mondiale</span><span><b>'+fmtS(x.w[0])+'</b></span><span><b>'+fmtS(x.w[1])+'</b></span>'+
+      '<span>Française</span><span><b>'+fmtS(x.fr[0])+'</b></span><span><b>'+fmtS(x.fr[1])+'</b></span></div></div>';
+  }).join('');
+}
+vma.addEventListener('input',function(){rng.value=vma.value;render()});
+rng.addEventListener('input',function(){vma.value=rng.value;render()});
+res.addEventListener('change',function(e){
+  var t=e.target;if(t.dataset.i===undefined)return;
+  D[+t.dataset.i][t.dataset.k]=parseFloat(t.value)||0;render();
+});
+// Tests terrain : distance (m) -> VMA (km/h)
+document.querySelectorAll('.t').forEach(function(el){
+  el.addEventListener('input',function(){
+    var m=parseFloat(el.value);if(!m)return;
+    var v=Math.min(25,Math.max(10,Math.round(m/1000*parseFloat(el.dataset.k)*10)/10));
+    vma.value=v;rng.value=v;render();
+  });
+});
+render();
+</script>
+</body>
+</html>
